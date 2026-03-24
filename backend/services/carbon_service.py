@@ -27,20 +27,59 @@ def extract_text_from_file(file_path: str, file_type: str) -> str:
     """
     try:
         if file_type == "pdf":
+            # --- pdfplumber pass (text-based PDFs) ---
             try:
                 import pdfplumber
                 with pdfplumber.open(file_path) as pdf:
-                    text = "\n".join(
-                        page.extract_text() or "" for page in pdf.pages
-                    )
+                    page_texts = []
+                    for i, page in enumerate(pdf.pages):
+                        extracted = page.extract_text(
+                            x_tolerance=3,
+                            y_tolerance=3,
+                            layout=False,
+                        )
+                        if extracted:
+                            page_texts.append(extracted.strip())
+                        else:
+                            logger.debug(f"pdfplumber: page {i + 1} returned no text")
+
+                    text = "\n\n".join(page_texts)
                     if text.strip():
+                        logger.info(f"pdfplumber extracted {len(page_texts)} page(s) of text")
                         return text
+                    else:
+                        logger.warning(
+                            "pdfplumber extracted no text — PDF may be image-based; "
+                            "falling back to pymupdf + pytesseract"
+                        )
             except Exception as e:
                 logger.warning(f"pdfplumber failed: {e}")
 
+            # --- pymupdf + pytesseract fallback for scanned / image-only PDFs ---
+            try:
+                import fitz  # pymupdf
+                from PIL import Image
+                import io
+
+                doc = fitz.open(file_path)
+                page_texts = []
+                for page in doc:
+                    pix = page.get_pixmap(dpi=200)
+                    img = Image.open(io.BytesIO(pix.tobytes("png")))
+                    ocr_text = pytesseract.image_to_string(img)
+                    if ocr_text.strip():
+                        page_texts.append(ocr_text.strip())
+                text = "\n\n".join(page_texts)
+                print("\n===== OCR OUTPUT (pymupdf) =====\n")
+                print(text)
+                print("\n================================\n")
+                if text.strip():
+                    return text
+            except Exception as e:
+                logger.warning(f"pymupdf OCR fallback failed: {e}")
+
         elif file_type == "image":
             try:
-                import pytesseract
                 from PIL import Image
                 img = Image.open(file_path)
                 text = pytesseract.image_to_string(img)
@@ -86,8 +125,6 @@ def parse_units_from_text(text: str) -> Optional[float]:
     match = re.search(r"current\s*consumption.*?(\d{2,3})", text_lower)
     if match:
         return float(match.group(1))
-
-    # 🚫 REMOVE kWh-based logic (causing errors)
 
     # 🔥 Final fallback (safe)
     numbers = [int(n) for n in re.findall(r"\d+", text_lower)]
