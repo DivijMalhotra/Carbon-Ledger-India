@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --acid: #b9ff6a;
+    --acid: #ccff00; /* Updated to neon green from the image */
   }
 
   * {
@@ -16,24 +16,24 @@
   }
 
   body {
-    background-color: #0b1120;
+    background-color: #0b0f19; /* Exact dark navy background from image */
     color: #e2e8f0;
   }
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #0b1120; }
-  ::-webkit-scrollbar-thumb { background: #1e3a2a; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+  ::-webkit-scrollbar-track { background: #0b0f19; }
+  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--acid); }
 }
 
 @layer components {
   .card {
-    @apply bg-slate-900 border border-slate-800 rounded-2xl p-6;
+    @apply bg-[#121722] border border-[#1e293b] rounded-2xl p-6; /* Darker navy cards from image */
   }
 
   .btn-primary {
-    @apply bg-acid text-slate-950 font-display font-semibold px-6 py-3 rounded-xl
+    @apply bg-acid text-[#0b0f19] font-display font-semibold px-6 py-3 rounded-xl
            hover:brightness-110 active:scale-95 transition-all duration-150
            disabled:opacity-40 disabled:cursor-not-allowed;
   }
@@ -49,9 +49,9 @@
   }
 
   .input {
-    @apply w-full bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3
+    @apply w-full bg-[#121722] border border-[#1e293b] rounded-xl px-4 py-3
            text-slate-100 placeholder-slate-500 outline-none
-           focus:border-carbon-500 focus:ring-1 focus:ring-carbon-500/40
+           focus:border-acid focus:ring-1 focus:ring-acid/40
            transition-all duration-150;
   }
 
@@ -64,7 +64,7 @@
   }
 
   .badge-green {
-    @apply badge bg-carbon-500/15 text-carbon-400 border border-carbon-500/25;
+    @apply badge bg-[#ccff00]/10 text-[#ccff00] border border-[#ccff00]/20;
   }
 
   .badge-yellow {
@@ -76,7 +76,7 @@
   }
 
   .badge-slate {
-    @apply badge bg-slate-700/50 text-slate-400 border border-slate-700;
+    @apply badge bg-slate-800/50 text-slate-400 border border-[#1e293b];
   }
 
   .stat-card {
@@ -84,7 +84,7 @@
   }
 
   .glow-text {
-    text-shadow: 0 0 20px rgba(185,255,106,0.5);
+    text-shadow: 0 0 20px rgba(204, 255, 0, 0.5);
   }
 }
 

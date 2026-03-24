@@ -1,82 +1,83 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Leaf, LayoutDashboard, Upload, ShoppingCart, Wallet, LogOut, Menu, X } from "lucide-react";
+import { Wallet, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import clsx from "clsx";
 
-const NAV = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/upload", label: "Upload", icon: Upload },
-  { href: "/marketplace", label: "Marketplace", icon: ShoppingCart },
-  { href: "/wallet", label: "Wallet", icon: Wallet },
+const TOP_NAV = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/upload", label: "Upload" },
+  { href: "/marketplace", label: "Marketplace" },
+  { href: "/wallet", label: "Wallet" },
 ];
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-acid flex items-center justify-center">
-              <Leaf className="w-4 h-4 text-slate-950" />
-            </div>
-            <span className="font-display font-bold text-lg text-white">CarbonChain</span>
-          </Link>
+    <nav className="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#1e293b]">
+      <div className="flex items-center justify-between h-20 px-4 sm:px-8">
+        
+        {/* Mobile Logo & Toggle */}
+        <div className="flex items-center gap-3 md:hidden">
+          <button onClick={() => setOpen(!open)} className="text-slate-400 p-2 -ml-2">
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+          <span className="font-display font-bold text-lg text-white">
+            Carbon <span className="text-acid">Ledger</span>
+          </span>
+        </div>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {NAV.map(({ href, label, icon: Icon }) => (
+        {/* Desktop Top Links */}
+        <div className="hidden md:flex items-center gap-8 h-full">
+          {TOP_NAV.map(({ href, label }) => {
+            const isActive = pathname.startsWith(href);
+            return (
               <Link
                 key={href}
                 href={href}
                 className={clsx(
-                  "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                  pathname.startsWith(href)
-                    ? "bg-carbon-500/15 text-carbon-400 border border-carbon-500/25"
-                    : "text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                  "relative h-full flex items-center text-[15px] font-medium transition-all px-1",
+                  isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
                 )}
               >
-                <Icon className="w-4 h-4" />
                 {label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 w-full h-[3px] bg-acid rounded-t-full shadow-[0_-2px_8px_rgba(204,255,0,0.5)]" />
+                )}
               </Link>
-            ))}
-          </div>
+            )
+          })}
+        </div>
 
-          {/* User info + logout */}
-          <div className="hidden md:flex items-center gap-3">
-            <div className="text-right">
-              <p className="text-xs text-slate-500">Signed in as</p>
-              <p className="text-sm font-medium text-slate-200">{user?.username}</p>
-            </div>
-            <div className="flex items-center gap-1.5 bg-carbon-500/10 border border-carbon-500/20 rounded-lg px-3 py-1.5">
-              <span className="text-xs text-slate-400">Balance</span>
-              <span className="text-sm font-display font-bold text-acid">
-                {user?.token_balance?.toFixed(2) ?? "0.00"} CT
-              </span>
-            </div>
-            <button onClick={logout} className="btn-ghost text-sm text-slate-500 hover:text-red-400 px-3">
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Mobile menu toggle */}
-          <button onClick={() => setOpen(!open)} className="md:hidden text-slate-400 p-2">
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+        {/* Right side tools */}
+        <div className="flex items-center gap-5">
+           {/* Token Balance */}
+           <div className="flex items-center gap-2.5 bg-[#121722] border border-[#1e293b] rounded-xl px-4 py-2 hidden sm:flex">
+             <Wallet className="w-4 h-4 text-acid" />
+             <span className="font-display font-bold text-sm text-acid tracking-wide">
+               {user?.token_balance?.toFixed(2) ?? "0.00"} CT
+             </span>
+           </div>
+           
+           {/* Profile */}
+           <div className="flex items-center gap-3 border-l border-[#1e293b] pl-5">
+             <span className="text-sm font-medium text-slate-300 hidden sm:block">{user?.username}</span>
+             <div className="w-9 h-9 rounded-full bg-slate-800 border-2 border-[#1e293b] overflow-hidden flex items-center justify-center">
+                <span className="text-xs font-bold text-slate-300">{user?.username?.charAt(0).toUpperCase()}</span>
+             </div>
+           </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 flex flex-col gap-2">
-          {NAV.map(({ href, label, icon: Icon }) => (
+        <div className="md:hidden bg-[#0b0f19] border-t border-[#1e293b] px-4 py-4 flex flex-col gap-2">
+          {TOP_NAV.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
@@ -84,17 +85,13 @@ export default function Navbar() {
               className={clsx(
                 "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium",
                 pathname.startsWith(href)
-                  ? "bg-carbon-500/15 text-carbon-400"
+                  ? "bg-acid/10 text-acid"
                   : "text-slate-400"
               )}
             >
-              <Icon className="w-4 h-4" />
               {label}
             </Link>
           ))}
-          <button onClick={logout} className="flex items-center gap-3 px-4 py-3 text-sm text-red-400">
-            <LogOut className="w-4 h-4" /> Sign Out
-          </button>
         </div>
       )}
     </nav>

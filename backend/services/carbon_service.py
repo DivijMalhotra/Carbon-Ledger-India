@@ -109,29 +109,26 @@ def extract_text_from_file(file_path: str, file_type: str) -> str:
 def parse_units_from_text(text: str) -> Optional[float]:
     text_lower = text.lower()
 
-    # 🔥 Strongest rule: exact "Total Units"
     match = re.search(r"total\s*units\s*[:\-]?\s*(\d+)", text_lower)
     if match:
         return float(match.group(1))
 
-    # 🔥 Handle table format (like your BSES bill)
     match = re.search(r"total\s*units.*?(\d{2,3})", text_lower, re.DOTALL)
     if match:
         val = int(match.group(1))
         if 50 <= val <= 300:
             return float(val)
 
-    # 🔥 Look for "current consumption"
     match = re.search(r"current\s*consumption.*?(\d{2,3})", text_lower)
     if match:
         return float(match.group(1))
 
-    # 🔥 Final fallback (safe)
+    # Final fallback
     numbers = [int(n) for n in re.findall(r"\d+", text_lower)]
     valid = [n for n in numbers if 50 <= n <= 200]
 
     if valid:
-        return float(valid[0])  # pick first reasonable, not max/min
+        return float(valid[0]) 
 
     return None
 
@@ -172,7 +169,6 @@ def calculate_carbon(units_kwh: float, region: str = "IN") -> dict:
     saved_kwh = max(0.0, baseline - units_kwh)
     tokens_earned = round(saved_kwh * settings.TOKEN_PER_KWH_SAVED, 4)
 
-    # Grade
     if units_kwh <= 100:
         grade = "A+"
     elif units_kwh <= 200:
@@ -184,7 +180,6 @@ def calculate_carbon(units_kwh: float, region: str = "IN") -> dict:
     else:
         grade = "D"
 
-    # Recommendation
     if units_kwh > baseline:
         recommendation = (
             f"Your usage is {units_kwh - baseline:.1f} kWh above baseline. "
@@ -209,7 +204,7 @@ def calculate_carbon(units_kwh: float, region: str = "IN") -> dict:
 def mock_mint_tokens(user_id: int, amount: float) -> str:
     """
     Mock blockchain token minting — returns a fake tx hash.
-    In production, replace with actual Web3 contract call.
+    In production,we have to replace with actual Web3 contract call.
     """
     raw = f"MINT-{user_id}-{amount}-{datetime.utcnow().isoformat()}"
     tx_hash = "0x" + hashlib.sha256(raw.encode()).hexdigest()

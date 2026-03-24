@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CarbonChain – Decentralized Carbon Credits",
+  title: "CLI – Decentralized Carbon Credits",
   description: "Track, tokenize, and trade your carbon savings on-chain.",
 };
 

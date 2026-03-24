@@ -40,7 +40,7 @@ export default function LoginPage() {
           <div className="w-10 h-10 rounded-xl bg-acid flex items-center justify-center">
             <Leaf className="w-5 h-5 text-slate-950" />
           </div>
-          <span className="font-display font-bold text-2xl text-white">CarbonChain</span>
+          <span className="font-display font-bold text-2xl text-white">Carbon Ledger India</span>
         </div>
 
         <div className="card">

@@ -15,7 +15,7 @@ export default function Home() {
           <div className="w-8 h-8 rounded-lg bg-acid flex items-center justify-center">
             <Leaf className="w-4 h-4 text-slate-950" />
           </div>
-          <span className="font-display font-bold text-xl text-white">CarbonChain</span>
+          <span className="font-display font-bold text-xl text-white">Carbon Ledger India</span>
         </div>
         <div className="flex items-center gap-3">
           <Link href="/auth/login" className="btn-ghost text-sm">Sign In</Link>
