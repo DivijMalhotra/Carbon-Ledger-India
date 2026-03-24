@@ -23,8 +23,8 @@ def seed():
 
     # ── Users ──────────────────────────────────────────────────────────────
     users_data = [
-        {"email": "alice@demo.com", "username": "alice_green", "role": "consumer"},
-        {"email": "bob@demo.com",   "username": "bob_eco",     "role": "consumer"},
+        {"email": "divij@demo.com", "username": "divijM", "role": "consumer"},
+        {"email": "kunal@demo.com",   "username": "kunalP",     "role": "consumer"},
         {"email": "admin@demo.com", "username": "admin",       "role": "admin"},
     ]
     users = []

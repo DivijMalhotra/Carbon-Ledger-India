@@ -95,8 +95,8 @@ export default function LoginPage() {
           {/* Demo hint */}
           <div className="mt-4 bg-slate-800/40 rounded-xl p-3 text-xs text-slate-500">
             <p className="font-medium text-slate-400 mb-1">Demo accounts</p>
-            <p>alice@demo.com / password123</p>
-            <p>bob@demo.com / password123</p>
+            <p>divij@demo.com / password123</p>
+            <p>kunalP@demo.com / password123</p>
           </div>
         </div>
       </div>
