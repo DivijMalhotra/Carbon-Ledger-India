@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+*.db
+uploads/
+
+# Node
+node_modules/
+.next/
+dist/
+.env.local
+
+# Hardhat
+artifacts/
+cache/
+typechain-types/
+
+# Misc
+.DS_Store
+*.log

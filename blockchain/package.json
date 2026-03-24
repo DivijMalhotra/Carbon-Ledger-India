@@ -1,0 +1,18 @@
+{
+  "name": "carbonchain-blockchain",
+  "version": "1.0.0",
+  "description": "CarbonToken smart contract (Hardhat + Solidity)",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:hardhat": "hardhat run scripts/deploy.js --network hardhat"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.22.4",
+    "dotenv": "^16.4.5"
+  }
+}
